@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1212",
+    "host": "localhost",
+    "port": 10000,
+    "username": "Suralik",
+    "version": "1.21.1",
+    "owner": "_Crestar_",
+    "autoStart": false
+  },
+  {
+    "id": "2",
+    "host": "localhost",
+    "port": 10000,
+    "username": "Arabic_",
+    "version": "1.21.1",
+    "owner": "_Crestar_",
+    "autoStart": false
+  },
+  {
+    "id": "3",
+    "host": "localhost",
+    "port": 10000,
+    "username": "testbot",
+    "version": "1.21.1",
+    "owner": "",
+    "autoStart": false
+  },
+  {
+    "id": "YesYes",
+    "host": "localhost",
+    "port": 10000,
+    "username": "YesYes",
+    "version": "1.21.1",
+    "owner": "_Crestar_",
+    "autoStart": false
+  }
+]

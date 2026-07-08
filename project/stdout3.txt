@@ -1,0 +1,33 @@
+Bot "default" registered (autoStart=false)
+Bot "1212" registered (autoStart=false)
+Bot "2" registered (autoStart=false)
+Bot "3" registered (autoStart=false)
+Bot "YesYes" registered (autoStart=false)
+STATIC PATH: C:\Users\matve\Desktop\bot.1.9\project\public
+HTTP+WS server on port 3000
+[BOT:default] [Чат] Обработчик чата запущен
+[BOT:default] ▶ Запущен
+(mineflayer-web-inventory) INFO: Inventory web server running on *:3200
+[BOT:default] ✓ Спавнулся в 10.4 -60.1 6.2
+PartialReadError: Read error for undefined : undefined
+    at new ExtendableError (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\utils.js:63:13)
+    at new PartialReadError (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\utils.js:70:5)
+    at Object.readBool [as bool] (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\datatypes\utils.js:91:41)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:427:35)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:433:15)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:435:13)
+    at Object.SlotComponent (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:720:9)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:957:49)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:962:15)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:980:13)
+PartialReadError: Read error for undefined : undefined
+    at new ExtendableError (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\utils.js:63:13)
+    at new PartialReadError (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\utils.js:70:5)
+    at Object.readBool [as bool] (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\datatypes\utils.js:91:41)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:427:35)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:433:15)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:435:13)
+    at Object.SlotComponent (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:720:9)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:957:49)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:962:15)
+    at eval (eval at compile (C:\Users\matve\Desktop\bot.1.9\project\node_modules\protodef\src\compiler.js:262:12), <anonymous>:980:13)

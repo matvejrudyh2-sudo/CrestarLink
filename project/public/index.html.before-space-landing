@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <title>CrestarLink — Space Command</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stars-bg">
+    <div class="star-layer star-layer-1"></div>
+    <div class="star-layer star-layer-2"></div>
+    <div class="star-layer star-layer-3"></div>
+    <div class="comet-container" id="cometContainer"></div>
+    <div class="cosmic-nebula nebula-a"></div>
+    <div class="cosmic-nebula nebula-b"></div>
+    <div class="orbital-grid"></div>
+    <div class="planet-glow"></div>
+</div>
+
+<div class="app" id="app">
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="logo-block">
+                <span class="logo-pixel">CrestarLink</span>
+                <span class="logo-sub" id="subtitleText">Space command · multi-bot control</span>
+            </div>
+        </div>
+        <div class="topbar-right">
+            <button class="compact-toggle" id="compactToggle" title="Компактный режим">⊞</button>
+            <span class="status-badge" id="wsStatus">WS: offline</span>
+            <span class="status-badge" id="botStatus">Bot: unknown</span>
+        </div>
+    </header>
+
+    <div class="app-body">
+        <aside class="sidebar" id="sidebar">
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <span class="nav-icon">◉</span>
+                    <span class="nav-label">Дашборд</span>
+                </button>
+                <button class="nav-tab" data-tab="control">
+                    <span class="nav-icon">◈</span>
+                    <span class="nav-label">Управление</span>
+                </button>
+                <button class="nav-tab" data-tab="radar">
+                    <span class="nav-icon">◎</span>
+                    <span class="nav-label">Радар</span>
+                </button>
+                <button class="nav-tab" data-tab="inventory">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-label">Инвентарь</span>
+                </button>
+                <button class="nav-tab" data-tab="modes">
+                    <span class="nav-icon">⬡</span>
+                    <span class="nav-label">Режимы</span>
+                </button>
+                <button class="nav-tab" data-tab="chat">
+                    <span class="nav-icon">💬&#xFE0E;</span>
+                    <span class="nav-label">Чат и логи</span>
+                </button>
+                <button class="nav-tab" data-tab="settings">
+                    <span class="nav-icon">⚙</span>
+                    <span class="nav-label">Настройки</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-bot-selector">
+                <select id="botSelect" class="bot-select"></select>
+                <div class="sidebar-bot-actions">
+                    <button id="btnStartBot" class="btn-icon success" title="Запустить">▶</button>
+                    <button id="btnStopBot" class="btn-icon danger" title="Остановить">■</button>
+                    <button id="btnAddBot" class="btn-icon secondary" title="Новый бот">+</button>
+                    <button id="btnDeleteBot" class="btn-icon delete" title="Удалить бота">✕</button>
+                </div>
+                <label class="auto-start-label">
+                    <input type="checkbox" id="chkAutoStart" />
+                    <span>Авто</span>
+                </label>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Дашборд -->
+            <section class="tab-panel active" id="tab-dashboard">
+                <div class="card" data-card="dashboard-system">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Ресурсы сервера</h2>
+                        <button class="card-toggle" data-target="sysBody">−</button>
+                    </div>
+                    <div class="card-body" id="sysBody">
+                        <div class="sys-stats">
+                            <div class="sys-stat">
+                                <span class="sys-stat-label">CPU</span>
+                                <div class="sys-bar">
+                                    <div class="sys-bar-fill cpu-fill" id="cpuBar"></div>
+                                </div>
+                                <span class="sys-stat-val" id="cpuVal">-</span>
+                            </div>
+                            <div class="sys-stat">
+                                <span class="sys-stat-label">RAM системы</span>
+                                <div class="sys-bar">
+                                    <div class="sys-bar-fill ram-fill" id="ramBar"></div>
+                                </div>
+                                <span class="sys-stat-val" id="ramVal">-</span>
+                            </div>
+                            <div class="sys-stat">
+                                <span class="sys-stat-label">RAM процесса</span>
+                                <div class="sys-bar">
+                                    <div class="sys-bar-fill heap-fill" id="heapBar"></div>
+                                </div>
+                                <span class="sys-stat-val" id="heapVal">-</span>
+                            </div>
+                        </div>
+                        <div class="sys-info-grid">
+                            <div class="sys-info-item">
+                                <span class="si-label">Платформа</span>
+                                <span class="si-val" id="siPlatform">-</span>
+                            </div>
+                            <div class="sys-info-item">
+                                <span class="si-label">Ядра CPU</span>
+                                <span class="si-val" id="siCpus">-</span>
+                            </div>
+                            <div class="sys-info-item">
+                                <span class="si-label">Node.js</span>
+                                <span class="si-val" id="siNode">-</span>
+                            </div>
+                            <div class="sys-info-item">
+                                <span class="si-label">Аптайм</span>
+                                <span class="si-val" id="siUptime">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-card="dashboard-bots">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Обзор ботов</h2>
+                        <button class="card-toggle" data-target="botsBody">−</button>
+                    </div>
+                    <div class="card-body" id="botsBody">
+                        <div class="dashboard-bots-summary">
+                            <div class="dbs-item">
+                                <span class="dbs-num" id="dbsTotal">0</span>
+                                <span class="dbs-label">Всего</span>
+                            </div>
+                            <div class="dbs-item connected">
+                                <span class="dbs-num" id="dbsOnline">0</span>
+                                <span class="dbs-label">Онлайн</span>
+                            </div>
+                            <div class="dbs-item offline">
+                                <span class="dbs-num" id="dbsOffline">0</span>
+                                <span class="dbs-label">Офлайн</span>
+                            </div>
+                        </div>
+                        <div class="dashboard-bots-list" id="dashBotsList"></div>
+                    </div>
+                </div>
+
+                <div class="card" data-card="dashboard-gta">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>GTA 6 — обратный отсчёт</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="gta-countdown" id="gtaCountdown">
+                            <div class="gta-digit-block">
+                                <span class="gta-digit" id="gtaDays">--</span>
+                                <span class="gta-unit">Дней</span>
+                            </div>
+                            <span class="gta-sep">:</span>
+                            <div class="gta-digit-block">
+                                <span class="gta-digit" id="gtaHours">--</span>
+                                <span class="gta-unit">Часов</span>
+                            </div>
+                            <span class="gta-sep">:</span>
+                            <div class="gta-digit-block">
+                                <span class="gta-digit" id="gtaMins">--</span>
+                                <span class="gta-unit">Минут</span>
+                            </div>
+                            <span class="gta-sep">:</span>
+                            <div class="gta-digit-block">
+                                <span class="gta-digit" id="gtaSecs">--</span>
+                                <span class="gta-unit">Секунд</span>
+                            </div>
+                        </div>
+                        <div class="gta-sub" id="gtaDateLabel">Загрузка...</div>
+                    </div>
+                </div>
+
+                <div class="card" data-card="dashboard-analytics">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Аналитика</h2>
+                        <button class="card-toggle" data-target="analyticsBody">−</button>
+                    </div>
+                    <div class="card-body" id="analyticsBody">
+                        <div class="an-summary" id="anSummary">
+                            <div class="an-summary-item">
+                                <span class="an-summary-icon an-icon-online">●</span>
+                                <span class="an-summary-num" id="anOnlineNum">0</span>
+                                <span class="an-summary-label">Онлайн</span>
+                            </div>
+                            <div class="an-summary-item">
+                                <span class="an-summary-icon an-icon-hp">♥</span>
+                                <span class="an-summary-num" id="anAvgHp">—</span>
+                                <span class="an-summary-label">Средн. HP</span>
+                            </div>
+                            <div class="an-summary-item">
+                                <span class="an-summary-icon an-icon-food">●</span>
+                                <span class="an-summary-num" id="anAvgFood">—</span>
+                                <span class="an-summary-label">Средн. еда</span>
+                            </div>
+                            <div class="an-summary-item">
+                                <span class="an-summary-icon an-icon-items">◆</span>
+                                <span class="an-summary-num" id="anTotalItems">0</span>
+                                <span class="an-summary-label">Предметы</span>
+                            </div>
+                        </div>
+
+                        <div class="an-section">
+                            <div class="an-section-title">Активность ботов</div>
+                            <div class="an-bots" id="anBots"></div>
+                        </div>
+
+                        <div class="an-section">
+                            <div class="an-section-title">Топ предметов в инвентарях</div>
+                            <div class="an-top" id="anTopItems"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-card="dashboard-usage">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Статистика ботов</h2>
+                        <button class="card-toggle" data-target="usageBody">−</button>
+                    </div>
+                    <div class="card-body" id="usageBody">
+                        <div class="usage-grid" id="usageTotals">
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">⏱</span>
+                                <span class="usage-stat-val" id="usageUptime">—</span>
+                                <span class="usage-stat-label">Общий аптайм</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">💬</span>
+                                <span class="usage-stat-val" id="usageMessages">0</span>
+                                <span class="usage-stat-label">Сообщений</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">⚡</span>
+                                <span class="usage-stat-val" id="usageCommands">0</span>
+                                <span class="usage-stat-label">Команд</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">🚶</span>
+                                <span class="usage-stat-val" id="usageMoves">0</span>
+                                <span class="usage-stat-label">Перемещений</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">🗑</span>
+                                <span class="usage-stat-val" id="usageDropped">0</span>
+                                <span class="usage-stat-label">Выброшено</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">🎣</span>
+                                <span class="usage-stat-val" id="usageFish">0</span>
+                                <span class="usage-stat-label">Поймано рыб</span>
+                            </div>
+                            <div class="usage-stat">
+                                <span class="usage-stat-icon">🔄</span>
+                                <span class="usage-stat-val" id="usageReconnects">0</span>
+                                <span class="usage-stat-label">Переподключений</span>
+                            </div>
+                        </div>
+                        <div class="usage-section-title">По ботам</div>
+                        <div class="usage-bots" id="usageBots"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Управление -->
+            <section class="tab-panel" id="tab-control">
+                <div class="card" data-card="status">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Состояние бота</h2>
+                        <button class="card-toggle" data-target="statusBody">−</button>
+                    </div>
+                    <div class="card-body" id="statusBody">
+                        <div class="status-grid">
+                            <div class="stat-item">
+                                <span class="stat-icon">♥</span>
+                                <div>
+                                    <span class="stat-label">HP</span>
+                                    <span class="stat-value" id="hpValue">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">●</span>
+                                <div>
+                                    <span class="stat-label">Еда</span>
+                                    <span class="stat-value" id="foodValue">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item stat-wide">
+                                <span class="stat-icon">⌂</span>
+                                <div>
+                                    <span class="stat-label">Координаты</span>
+                                    <span class="stat-value" id="posValue">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">✋</span>
+                                <div>
+                                    <span class="stat-label">В руке</span>
+                                    <span class="stat-value" id="itemValue">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">⇉</span>
+                                <div>
+                                    <span class="stat-label">Следование</span>
+                                    <span class="stat-value" id="followValue">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">~</span>
+                                <div>
+                                    <span class="stat-label">Рыбалка</span>
+                                    <span class="stat-value" id="fishValue">-</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-icon">⚔</span>
+                                <div>
+                                    <span class="stat-label">Самооборона</span>
+                                    <span class="stat-value" id="sdValue">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-card="movement">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Движение</h2>
+                        <button class="card-toggle" data-target="moveBody">−</button>
+                    </div>
+                    <div class="card-body" id="moveBody">
+                        <div class="controls-grid">
+                            <div></div>
+                            <button id="btnForward" class="ctrl-btn" title="Вперёд"><span class="arrow up">▲</span></button>
+                            <div></div>
+                            <button id="btnLeft" class="ctrl-btn" title="Влево"><span class="arrow left">◀</span></button>
+                            <button id="btnBack" class="ctrl-btn" title="Назад"><span class="arrow down">▼</span></button>
+                            <button id="btnRight" class="ctrl-btn" title="Вправо"><span class="arrow right">▶</span></button>
+                        </div>
+                        <div class="controls-bottom">
+                            <button id="btnJump" class="btn-glow">Прыжок</button>
+                            <button id="btnStop" class="btn-glow danger">Стоп</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-card="look-control">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Управление взглядом</h2>
+                        <button class="card-toggle" data-target="lookBody">−</button>
+                    </div>
+                    <div class="card-body" id="lookBody">
+                        <div class="lc-grid">
+                            <div class="lc-input-group">
+                                <div class="lc-label-row">
+                                    <div class="lc-icon-wrap">
+                                        <div class="lc-icon lc-icon-yaw">
+                                            <div class="lc-yaw-ring"></div>
+                                            <div class="lc-yaw-needle"></div>
+                                        </div>
+                                    </div>
+                                    <span class="lc-label">Yaw (горизонт)</span>
+                                </div>
+                                <div class="lc-slider-row">
+                                    <input type="range" id="lookYaw" class="lc-slider" min="-180" max="180" value="0" step="0.5" />
+                                    <input type="number" id="lookYawVal" class="lc-num" value="0" step="0.5" />
+                                </div>
+                            </div>
+                            <div class="lc-input-group">
+                                <div class="lc-label-row">
+                                    <div class="lc-icon-wrap">
+                                        <div class="lc-icon lc-icon-pitch">
+                                            <div class="lc-pitch-bar"></div>
+                                            <div class="lc-pitch-dot"></div>
+                                        </div>
+                                    </div>
+                                    <span class="lc-label">Pitch (вертикаль)</span>
+                                </div>
+                                <div class="lc-slider-row">
+                                    <input type="range" id="lookPitch" class="lc-slider" min="-90" max="90" value="0" step="0.5" />
+                                    <input type="number" id="lookPitchVal" class="lc-num" value="0" step="0.5" />
+                                </div>
+                            </div>
+                            <div class="lc-actions">
+                                <button id="btnSetLook" class="btn-glow success">Применить</button>
+                                <button id="btnResetLook" class="btn-glow secondary">Сбросить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Режимы -->
+            <section class="tab-panel" id="tab-modes">
+                <div class="card" data-card="fast-modes">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Быстрые режимы</h2>
+                        <button class="card-toggle" data-target="fastModesBody">−</button>
+                    </div>
+                    <div class="card-body" id="fastModesBody">
+                        <div class="modes-grid modes-grid-2col">
+                            <div class="mode-card" data-mode="follow">
+                                <div class="mode-card-header">
+                                    <span class="mode-icon">⤳</span>
+                                    <span class="mode-name">Следование</span>
+                                </div>
+                                <p class="mode-desc">Автоматически следует за владельцем</p>
+                                <div class="mode-toggle-wrap">
+                                    <label class="mode-toggle">
+                                        <input type="checkbox" id="modeFollow" />
+                                        <span class="mode-toggle-slider"></span>
+                                    </label>
+                                    <span class="mode-state" id="modeFollowState">Выкл</span>
+                                </div>
+                            </div>
+                            <div class="mode-card" data-mode="selfdefense">
+                                <div class="mode-card-header">
+                                    <span class="mode-icon">⚔</span>
+                                    <span class="mode-name">Самооборона</span>
+                                </div>
+                                <p class="mode-desc">Автоматическая атака атакующих мобов</p>
+                                <div class="mode-toggle-wrap">
+                                    <label class="mode-toggle">
+                                        <input type="checkbox" id="modeSelfDefense" />
+                                        <span class="mode-toggle-slider"></span>
+                                    </label>
+                                    <span class="mode-state" id="modeSelfDefenseState">Выкл</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-full" data-card="fishing-module">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>🎣 Рыбалка</h2>
+                        <button class="card-toggle" data-target="fishingModuleBody">−</button>
+                    </div>
+                    <div class="card-body" id="fishingModuleBody">
+                        <div class="fm-main">
+                            <div class="fm-left">
+                                <div class="fm-toggle-block">
+                                    <label class="fm-toggle">
+                                        <input type="checkbox" id="modeFishing" />
+                                        <span class="fm-toggle-track">
+                                            <span class="fm-toggle-knob"></span>
+                                        </span>
+                                    </label>
+                                    <div class="fm-toggle-info">
+                                        <span class="fm-toggle-label" id="modeFishingState">Выключена</span>
+                                        <span class="fm-toggle-desc">Нажмите чтобы начать рыбалку</span>
+                                    </div>
+                                </div>
+
+                                <div class="fm-settings">
+                                    <div class="fm-setting">
+                                        <label class="fm-setting-toggle">
+                                            <input type="checkbox" id="fishingAntiDetect" />
+                                            <span class="fm-toggle-track fm-ts">
+                                                <span class="fm-toggle-knob"></span>
+                                            </span>
+                                        </label>
+                                        <div class="fm-setting-info">
+                                            <span class="fm-setting-label">🛡 Анти-детект</span>
+                                            <span class="fm-setting-desc">Случайные задержки, повороты, приседания, взмахи рукой</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="fm-right">
+                                <div class="fm-stats" id="fishingStats">
+                                    <div class="fm-stats-grid">
+                                        <div class="fm-stat">
+                                            <span class="fm-stat-icon">🐟</span>
+                                            <span class="fm-stat-num" id="fsFish">0</span>
+                                            <span class="fm-stat-label">Поймано</span>
+                                        </div>
+                                        <div class="fm-stat">
+                                            <span class="fm-stat-icon">🎣</span>
+                                            <span class="fm-stat-num" id="fsCasts">0</span>
+                                            <span class="fm-stat-label">Забросов</span>
+                                        </div>
+                                        <div class="fm-stat">
+                                            <span class="fm-stat-icon">⏱</span>
+                                            <span class="fm-stat-num" id="fsTime">—</span>
+                                            <span class="fm-stat-label">В сессии</span>
+                                        </div>
+                                        <div class="fm-stat">
+                                            <span class="fm-stat-icon">📊</span>
+                                            <span class="fm-stat-num" id="fsRate">0</span>
+                                            <span class="fm-stat-label">Рыб/час</span>
+                                        </div>
+                                        <div class="fm-stat">
+                                            <span class="fm-stat-icon">💬</span>
+                                            <span class="fm-stat-num" id="fsChat">0</span>
+                                            <span class="fm-stat-label">Ответов</span>
+                                        </div>
+                                        <div class="fm-stat">
+                                            <span class="fm-stat-icon">🪝</span>
+                                            <span class="fm-stat-num" id="fsBreaks">0</span>
+                                            <span class="fm-stat-label">Поломок</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Радар -->
+            <section class="tab-panel" id="tab-radar">
+                <div class="card" data-card="players">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Игроки рядом</h2>
+                        <button class="card-toggle" data-target="playersBody">−</button>
+                    </div>
+                    <div class="card-body" id="playersBody">
+                        <ul id="playersList" class="radar-list"></ul>
+                    </div>
+                </div>
+
+                <div class="card" data-card="minimap">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Миникарта</h2>
+                        <button class="card-toggle" data-target="mapBody">−</button>
+                    </div>
+                    <div class="card-body" id="mapBody">
+                        <canvas id="minimapCanvas" width="200" height="200"></canvas>
+                        <button id="btnExpandMap" class="btn-glow secondary">⛶ На весь экран</button>
+                    </div>
+                </div>
+
+                <div class="card" data-card="navigation">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Навигация</h2>
+                        <button class="card-toggle" data-target="navBody">−</button>
+                    </div>
+                    <div class="card-body" id="navBody">
+                        <div class="nav-row">
+                            <input id="navPlayerInput" type="text" placeholder="Имя игрока..." />
+                            <button id="btnGoToPlayer" class="btn-glow">Идти</button>
+                        </div>
+                        <div class="nav-row nav-coords">
+                            <input id="navX" type="number" placeholder="X" />
+                            <input id="navY" type="number" placeholder="Y" />
+                            <input id="navZ" type="number" placeholder="Z" />
+                            <button id="btnGoToPoint" class="btn-glow">Идти</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Инвентарь -->
+            <section class="tab-panel" id="tab-inventory">
+                <div class="card inv-card" data-card="inventory">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Инвентарь</h2>
+                        <button class="card-toggle" data-target="invBody">−</button>
+                    </div>
+                    <div class="card-body" id="invBody">
+                        <div class="inv-body-layout">
+                            <div class="inv-left">
+                                <div class="inv-grid" id="inventoryGrid"></div>
+                                <div class="inv-equip-row">
+                                    <div class="equipment-slot" id="eqHelmet" data-slot="5" title="Шлем"><span>Шлем</span></div>
+                                    <div class="equipment-slot" id="eqChestplate" data-slot="6" title="Нагрудник"><span>Нагрудник</span></div>
+                                    <div class="equipment-slot" id="eqLeggings" data-slot="7" title="Поножи"><span>Поножи</span></div>
+                                    <div class="equipment-slot" id="eqBoots" data-slot="8" title="Ботинки"><span>Ботинки</span></div>
+                                    <div class="equipment-slot hand-slot" id="eqMainHand" data-slot="-1" title="Правая рука"><span>Правая</span></div>
+                                    <div class="equipment-slot hand-slot" id="eqOffHand" data-slot="45" title="Левая рука"><span>Off-hand</span></div>
+                                </div>
+                                <div class="inv-actions">
+                                    <button id="btnDropAll" class="btn-glow danger compact">Выбросить всё</button>
+                                    <button id="btnDropHeld" class="btn-glow danger compact">Выбросить из руки</button>
+                                </div>
+                            </div>
+                            <div class="inv-right">
+                                <div class="inv-list-header">
+                                    <span>Предметы</span>
+                                    <span class="inv-list-count" id="invItemCount">0</span>
+                                </div>
+                                <div class="inv-list" id="invItemList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-full" data-card="player-status">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Статус игрока</h2>
+                        <button class="card-toggle" data-target="psBody">−</button>
+                    </div>
+                    <div class="card-body" id="psBody">
+                        <div class="ps-tabs">
+                            <button class="ps-tab active" data-ps-tab="xp">Опыт</button>
+                            <button class="ps-tab" data-ps-tab="stats">Статистика</button>
+                            <button class="ps-tab" data-ps-tab="effects">Эффекты</button>
+                        </div>
+                        <div class="ps-content">
+                            <div class="ps-panel active" id="ps-xp">
+                                <div class="ps-level-row">
+                                    <span class="ps-level-label">Уровень</span>
+                                    <span class="ps-level-num" id="psLevel">—</span>
+                                </div>
+                                <div class="ps-xp-bar-wrap">
+                                    <div class="ps-xp-bar">
+                                        <div class="ps-xp-fill" id="psXpFill" style="width:0%"></div>
+                                        <div class="ps-xp-segments" id="psXpSegments"></div>
+                                    </div>
+                                    <span class="ps-xp-text" id="psXpText">0 / 0</span>
+                                </div>
+                            </div>
+                            <div class="ps-panel" id="ps-stats">
+                                <div class="ps-stats-grid">
+                                    <div class="ps-stat-item"><span class="pss-label">Здоровье</span><span class="pss-value" id="psStatHp">—</span></div>
+                                    <div class="ps-stat-item"><span class="pss-label">Еда</span><span class="pss-value" id="psStatFood">—</span></div>
+                                    <div class="ps-stat-item"><span class="pss-label">Уровень</span><span class="pss-value" id="psStatLevel">—</span></div>
+                                </div>
+                                <div class="ps-armor-section">
+                                    <div class="ps-armor-title">Экипировка</div>
+                                    <div class="ps-armor-grid">
+                                        <div class="ps-armor-slot" id="psArmorHelmet"><span class="ps-armor-placeholder">Шлем</span></div>
+                                        <div class="ps-armor-slot" id="psArmorChest"><span class="ps-armor-placeholder">Нагрудник</span></div>
+                                        <div class="ps-armor-slot" id="psArmorLegs"><span class="ps-armor-placeholder">Поножи</span></div>
+                                        <div class="ps-armor-slot" id="psArmorBoots"><span class="ps-armor-placeholder">Ботинки</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ps-panel" id="ps-effects">
+                                <div class="ps-effects-list" id="psEffectsList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Чат и логи -->
+            <section class="tab-panel" id="tab-chat">
+                <div class="card chat-card" data-card="chat">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Чат и логи</h2>
+                        <button class="card-toggle" data-target="chatBody">−</button>
+                    </div>
+                    <div class="card-body" id="chatBody">
+                        <div class="chat-tabs">
+                            <button class="chat-tab active" data-chat-tab="chat">Чат</button>
+                            <button class="chat-tab" data-chat-tab="log">Логи</button>
+                            <button class="chat-tab" data-chat-tab="both" style="margin-left:auto">Всё вместе</button>
+                        </div>
+                        <div class="chat-main" id="chatMain">
+                            <div class="chat-box-wrap">
+                                <div class="chat-box-header">
+                                    <span>Чат сервера</span>
+                                    <span class="chat-box-count" id="chatMsgCount">0</span>
+                                </div>
+                                <div id="chatBox" class="chat-box"></div>
+                            </div>
+                            <div class="chat-divider"></div>
+                            <div class="log-box-wrap">
+                                <div class="chat-box-header">
+                                    <span>Логи бота</span>
+                                    <span class="chat-box-count" id="logMsgCount">0</span>
+                                </div>
+                                <div id="logBox" class="log-box"></div>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-row">
+                                <div class="chat-input-icon">💬</div>
+                                <input id="chatInput" type="text" placeholder="Сообщение в чат..." />
+                                <button id="btnSendChat" class="btn-glow send-btn">Отправить</button>
+                            </div>
+                            <div class="chat-input-row cmd-row">
+                                <div class="chat-input-icon">⚡</div>
+                                <input id="cmdInput" type="text" placeholder="Команда (без / или с /)" />
+                                <button id="btnSendCmd" class="btn-glow secondary send-btn">Выполнить</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Настройки -->
+            <section class="tab-panel" id="tab-settings">
+                <div class="card" data-card="settings">
+                    <div class="card-header">
+                        <span class="card-drag">⠿</span>
+                        <h2>Настройки панели</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-group">
+                            <label class="settings-row">
+                                <span>Компактный режим</span>
+                                <input type="checkbox" id="compactModeSetting" />
+                            </label>
+                            <label class="settings-row">
+                                <span>Автоматически сворачивать карточки</span>
+                                <input type="checkbox" id="autoCollapseSetting" />
+                            </label>
+                        </div>
+                        <div class="settings-group">
+                            <h3>Информация</h3>
+                            <div class="settings-info">
+                                <p>CrestarLink v1.3</p>
+                                <p>Minecraft Bot Control Panel</p>
+                                <p>Space Edition</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <span>CrestarLink · 2026</span>
+    </footer>
+</div>
+
+<!-- Модальное окно создания нового бота -->
+<div id="addBotModal" class="modal-overlay">
+    <div class="modal-box modal-box-wide">
+        <button class="modal-close" id="btnCloseAddModal">✕</button>
+        <div class="modal-header">
+            <span class="modal-header-icon">🤖</span>
+            <h2>Новый бот</h2>
+            <p class="modal-subtitle">Заполните параметры подключения к Minecraft серверу</p>
+        </div>
+        <div class="modal-fields-grid">
+            <div class="modal-field">
+                <label><span class="field-icon">🆔</span> ID бота <span class="required">*</span></label>
+                <input id="newBotId" type="text" placeholder="например: bot2" />
+            </div>
+            <div class="modal-field">
+                <label><span class="field-icon">🖥</span> Host <span class="required">*</span></label>
+                <input id="newBotHost" type="text" placeholder="localhost" />
+            </div>
+            <div class="modal-field">
+                <label><span class="field-icon">🔌</span> Port <span class="required">*</span></label>
+                <input id="newBotPort" type="number" placeholder="10000" />
+            </div>
+            <div class="modal-field">
+                <label><span class="field-icon">👤</span> Username <span class="required">*</span></label>
+                <input id="newBotUsername" type="text" placeholder="BotName" />
+            </div>
+            <div class="modal-field">
+                <label><span class="field-icon">📦</span> Version <span class="required">*</span></label>
+                <input id="newBotVersion" type="text" placeholder="1.21.1" />
+            </div>
+            <div class="modal-field">
+                <label><span class="field-icon">👑</span> Owner</label>
+                <input id="newBotOwner" type="text" placeholder="Для режима следования" />
+            </div>
+        </div>
+        <div class="modal-field modal-checkbox">
+            <label>
+                <input type="checkbox" id="newBotAutoStart" />
+                <span class="checkbox-label">🚀 Автостарт при запуске сервера</span>
+            </label>
+        </div>
+        <div class="modal-actions">
+            <button id="btnCancelAddBot" class="btn-glow secondary">Отмена</button>
+            <button id="btnConfirmAddBot" class="btn-glow success">➕ Создать бота</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно подтверждения удаления бота -->
+<div id="deleteBotModal" class="modal-overlay">
+    <div class="modal-box">
+        <button class="modal-close" id="btnCloseDeleteModal">✕</button>
+        <div class="modal-header">
+            <span class="modal-header-icon danger-icon">⚠️</span>
+            <h2>Удаление бота</h2>
+            <p class="modal-subtitle" id="deleteBotText">Вы уверены, что хотите удалить бота?</p>
+        </div>
+        <div class="modal-actions modal-actions-center">
+            <button id="btnCancelDeleteBot" class="btn-glow secondary">Отмена</button>
+            <button id="btnConfirmDeleteBot" class="btn-glow danger">🗑 Удалить</button>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+

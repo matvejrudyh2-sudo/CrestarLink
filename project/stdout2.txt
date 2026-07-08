@@ -1,0 +1,6 @@
+Bot "default" registered (autoStart=false)
+Bot "1212" registered (autoStart=false)
+Bot "2" registered (autoStart=false)
+Bot "3" registered (autoStart=false)
+Bot "YesYes" registered (autoStart=false)
+STATIC PATH: C:\Users\matve\Desktop\bot.1.9\project\public

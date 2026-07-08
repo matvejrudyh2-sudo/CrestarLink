@@ -1,0 +1,5 @@
+Bot "default" registered (autoStart=false)
+Bot "1212" registered (autoStart=false)
+Bot "2" registered (autoStart=false)
+STATIC PATH: C:\Users\matve\Desktop\Testbot\project\public
+HTTP+WS server on port 3000
