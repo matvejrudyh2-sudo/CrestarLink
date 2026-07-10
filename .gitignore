@@ -1,0 +1,17 @@
+﻿node_modules/
+.idea/
+.env
+*.log
+npm-debug.log*
+.DS_Store
+
+# local runtime state / secrets
+project/config.json
+project/bots.json
+project/look.json
+project/stdout*.txt
+project/stderr*.txt
+
+# local design backups
+project/public/*.before-*
+project/public/*.minecraft-version-backup
