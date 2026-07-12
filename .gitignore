@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 .idea/
 .env
 *.log
@@ -7,6 +7,7 @@ npm-debug.log*
 
 # local runtime state / secrets
 project/config.json
+project/data/
 project/bots.json
 project/look.json
 project/stdout*.txt

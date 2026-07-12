@@ -1,4 +1,4 @@
-﻿{
+{
   "bots": [
     {
       "id": "default",
@@ -12,6 +12,11 @@
   ],
   "server": {
     "httpPort": 3000
+  },
+  "auth": {
+    "adminUsername": "Crestar",
+    "adminPassword": "CHANGE_ME_TO_A_STRONG_PASSWORD",
+    "jwtSecret": "CHANGE_ME_TO_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS"
   },
   "ai": {
     "backend": "openrouter",
