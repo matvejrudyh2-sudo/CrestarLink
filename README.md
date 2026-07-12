@@ -1,16 +1,25 @@
-﻿# CrestarLink
+# CrestarLink
 
 Private Minecraft bot web panel.
 
-## Run on PC
+## Run on PC (Windows)
 
-```bash
+After downloading and extracting the repository, open PowerShell in the repository folder and run:
+
+```powershell
+npm install
+npm start
+```
+
+You can also run it from the `project` folder:
+
+```powershell
 cd project
 npm install
 npm start
 ```
 
-Open: http://localhost:3000
+On the first start, `project/config.json` is created automatically from `project/config.example.json`. Open the panel at http://localhost:3000/panel.html. Edit `project/config.json` only when you want to change the Minecraft server, bot name, version, owner, port, or AI settings.
 
 ## Run on Android with Termux
 

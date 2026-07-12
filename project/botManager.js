@@ -818,7 +818,8 @@ function createBotInstance(botId, minecraftConfig) {
     if (instances.has(botId)) {
         throw new Error(`Bot with id "${botId}" already exists`);
     }
-    const globalCfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+    const rawConfig = fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8').replace(/^\uFEFF/, '');
+    const globalCfg = JSON.parse(rawConfig);
     const instance = new BotInstance(botId, { minecraft: minecraftConfig, ai: globalCfg.ai || {} });
     const lookCfg = loadLookConfig();
     if (lookCfg[botId]) {
