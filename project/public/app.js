@@ -1,4 +1,4 @@
-const apiBase = '';
+﻿const apiBase = '';
 
 const ACTIVE_BOT_STORAGE_KEY = 'crestarlink_activeBotId';
 function getSavedActiveBotId() {
@@ -2591,3 +2591,35 @@ document.querySelectorAll('.nav-tab').forEach(btn => {
 });
 
 renderGroups();
+
+// ===== SERVER GROUP SYNC =====
+(function CrestarLinkGroupsSync() {
+    let serverGroupCache = [];
+    try { serverGroupCache = JSON.parse(localStorage.getItem(STORAGE_GROUPS)) || []; } catch (_) {}
+
+    const localSaveGroups = saveGroups;
+    loadGroups = function() {
+        return serverGroupCache;
+    };
+    saveGroups = function(groups) {
+        serverGroupCache = Array.isArray(groups) ? groups : [];
+        localSaveGroups(serverGroupCache);
+        fetch('/api/groups', {
+            method: 'PUT',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ groups: serverGroupCache })
+        }).catch(() => {});
+    };
+
+    fetch('/api/groups', { credentials: 'same-origin' })
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+            if (!data || !Array.isArray(data.groups)) return;
+            serverGroupCache = data.groups;
+            localSaveGroups(serverGroupCache);
+            if (typeof renderGroups === 'function') renderGroups();
+            if (typeof renderGroupBotsCheckboxes === 'function') renderGroupBotsCheckboxes();
+        })
+        .catch(() => {});
+})();
