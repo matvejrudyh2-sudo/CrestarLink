@@ -48,7 +48,10 @@
                 });
                 const result = await response.json().catch(() => ({}));
                 if (!response.ok) throw new Error(result.message || 'Неверный логин или пароль.');
-                showPanel(result.user);
+
+                submit.textContent = 'Открываем панель…';
+                window.location.replace('/panel.html?authenticated=1');
+                return;
             } catch (requestError) {
                 error.textContent = requestError.message || 'Сервер недоступен. Попробуйте ещё раз.';
                 form.elements.password.select();

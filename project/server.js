@@ -1,4 +1,4 @@
-﻿const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const http = require('http');
 const WebSocket = require('ws');
@@ -27,6 +27,11 @@ const jwtSecret = getSecret(config);
 const app = express();
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
+app.use('/api/auth', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
+    next();
+});
 
 const httpServer = http.createServer(app);
 const wss = new WebSocket.Server({ server: httpServer });
